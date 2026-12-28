@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Copy rules for the built pages. Exit 1 on any hit. Role titles come from the source list, so they are skipped."""
 import glob, html, re, sys
-BAD = [r'[£$€]\s?\d', r'\d\s?%', r'\bup to\b', r'\bearn(s|ed|ings|ing)?\b', r'\bguarantee', r'\bvetted\b', r'\btrusted\b', r'—', r'\bhurry\b', r'limited time', r'\bact now\b', r'\bmercor\b', r'on behalf of', r'\[[^\]]+\]']
-OK = ['not a partner or agent of any hiring company']
+BAD = [r'[£$€]\s?\d', r'\d\s?%', r'\bup to\b', r'\bearn(s|ed|ings|ing)?\b', r'\bguarantee', r'\bvetted\b', r'\btrusted\b', r'—', r'\bhurry\b', r'limited time', r'\bact now\b', r'\bmercor\b', r'on behalf of', r'\[[^\]]+\]', r'\bsales\b', r'\bclosers?\b']
+OK = ['Business and sales', 'not a partner or agent of any hiring company']
 bad = 0
 for f in sorted(glob.glob('public/*.html')):
     h = re.sub(r'<(script|style).*?</\1>|<ul class="rows".*?</ul>', '', open(f, encoding='utf-8').read(), flags=re.S)
