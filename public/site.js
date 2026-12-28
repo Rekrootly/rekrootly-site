@@ -136,6 +136,26 @@
     document.addEventListener('visibilitychange', go);
   }
 
+  // Interview warm-up: 15 seconds to think, 90 to speak. A timer only; nothing is recorded, stored or sent.
+  const warm = $('.warm');
+  if (warm) {
+    const qs = JSON.parse(warm.dataset.q), say = $('.wt', warm), bar = $('.wbar i', warm), go = $('.wgo', warm), check = $('.wcheck', warm);
+    let at = 0, timer = 0;
+    const stop = (text, label) => { clearInterval(timer); timer = 0; bar.style.transform = 'scaleX(0)'; say.textContent = text; go.textContent = label; };
+    const phase = (secs, text, done) => {
+      const t0 = performance.now(); clearInterval(timer); say.textContent = text;
+      timer = setInterval(() => { const p = (performance.now() - t0) / 1000 / secs; bar.style.transform = `scaleX(${Math.min(1, p)})`; if (p >= 1) done(); }, 200);
+    };
+    const finish = text => { stop(text, 'Try it again'); check.hidden = false; };
+    const clear = () => { check.hidden = true; for (const x of check.querySelectorAll('input')) x.checked = false; };
+    go.addEventListener('click', () => {
+      if (timer) return finish('Done. Check yourself against the list.');
+      clear(); go.textContent = 'I’ve finished';
+      phase(15, 'Think: pick one real situation.', () => phase(90, 'Speak now, out loud.', () => finish('That’s 90 seconds. Check yourself against the list.')));
+    });
+    $('.wnext', warm).addEventListener('click', () => { at = (at + 1) % qs.length; $('.wq', warm).textContent = qs[at]; clear(); stop('Press start when you’re ready.', 'Start'); });
+  }
+
   if (finder || list) {
     if (window.REK_ROLES) start(window.REK_ROLES);
     else {

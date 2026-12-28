@@ -16,6 +16,7 @@ Read on 28 Dec 2026. Recheck them if micro1 changes its process.
 - Interview content: https://www.micro1.ai/ai-interview-guide and https://www.micro1.ai/interview-questions
 - Practice interviews (length, fields, ten questions each): https://www.micro1.ai/interview-prep
 - What applicants find hard, and micro1 staff's answers (structure your examples, think first, questions go beyond the listing on purpose): r/micro1_ai threads 1tnru7j, 1wu1bsr, 1uqm2xr, 1wxm37k, 1xy71kv. Applicant reports, not micro1 policy: introduction question, silence cut-offs, one interview running to an hour, a deadline in the invitation email.
+- After you're matched, the work, fees: https://library.micro1.ai how-onboarding-works, karma-check, working/deel, working/hubstaff, working/what-to-expect, working/faqs, policies/understanding-your-expert-agreement. Timings (48 to 72 hours, start within about a week) are from staff replies in r/micro1_ai 1xzx0f9 and 1wwxb4e. micro1 has no page that says "we never charge"; the page says only what its published steps show.
 - Interview won't load: https://www.micro1.ai/experts-guide/interview-troubleshooting-guide
 - Freezing interviews, screen sharing, one attempt per listing: micro1 staff posts on https://www.reddit.com/r/micro1_ai
 - Countries micro1 can't hire from: https://www.micro1.ai/experts

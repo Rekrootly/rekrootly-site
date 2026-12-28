@@ -34,11 +34,11 @@ def defs(ds): return '<dl class="defs">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%
 
 STEPS = [
     ('Pick a role that matches your work', 'Each listing sets out the experience, location and hours it needs. Read those first. They are strict about them.'),
-    ('Apply on the company’s own site', 'The link takes you straight there. Then comes a recorded interview with an AI recruiter, usually 20 to 40 minutes. Many people find it harder than they expected, so <a href="/what-to-expect#prepare">prepare first</a>.'),
+    ('Apply on the company’s own site', 'The link takes you straight there. Then comes a recorded interview with an AI recruiter, usually 20 to 40 minutes. Many people find it harder than they expected, so <a href="/interview-training">train for it first</a>.'),
     ('The company decides', 'Passing the interview puts you in the running. It isn’t a job offer. If they pick you for a project, you agree the terms with them directly.'),
 ]
-NEXT = '<p class="acts"><a class="btn" href="/what-to-expect#prepare">Prepare for the interview</a><a class="btn line" href="/what-to-expect">See the full journey</a></p>'
-PREP = '<p class="prep">Applying includes an AI interview, and you get one attempt per role. <a href="/what-to-expect#prepare">Read how to prepare</a> before you start.</p>'
+NEXT = '<p class="acts"><a class="btn" href="/interview-training">Take the interview training</a><a class="btn line" href="/what-to-expect">See the full journey</a></p>'
+PREP = '<p class="prep">Applying includes an AI interview, and you get one attempt per role. <a href="/interview-training">Take our free interview training</a> before you start.</p>'
 SCENES = [
     # a listing, read line by line
     '<svg viewBox="0 0 340 220" aria-hidden="true"><rect x="70" y="26" width="200" height="190" rx="12" fill="#fff"/><rect x="90" y="46" width="104" height="11" rx="5" fill="#a11422"/><g class="s-scan"><rect x="80" y="70" width="180" height="36" rx="8" fill="#f3e2b8"/></g>'
@@ -66,7 +66,7 @@ Q_AI = [
     ('Who do I apply to?', 'The company running the project. Every role link opens its own application page. We don’t see your application or your interview.'),
     ('What does it cost me?', 'Nothing. You never pay Rekrootly. The company may pay us a referral fee if you’re hired through our link.'),
     ('Is this a job or freelance work?', 'Mostly contract work, by the project. Hours vary and a project can end. A few roles are full-time, and those listings say so. Tax on contract work is usually yours to sort out.'),
-    ('What is the interview like?', 'It’s with an AI recruiter, on video, and usually takes 20 to 40 minutes. The questions can go deeper than the listing suggests. Do a free practice one and have a few real examples from your work ready. <a href="/what-to-expect#prepare">How to prepare</a>'),
+    ('What is the interview like?', 'It’s with an AI recruiter, on video, and usually takes 20 to 40 minutes. The questions can go deeper than the listing suggests. Do a free practice one and have a few real examples from your work ready. <a href="/interview-training">How to prepare</a>'),
     ('The interview froze or won’t load. What do I do?', 'Use Chrome on a computer, open the link in a private window and turn off any VPN or ad blocker. <a href="/what-to-expect#problems">All the common problems and fixes</a>'),
     ('I passed the interview. Why have I heard nothing?', 'Passing puts you in the pool for matching roles. Projects then choose from that pool, and some people wait or are never picked. Applying to new roles that fit you gives you more to be considered for.'),
     ('Which countries are the roles open to?', 'It depends on the role. Some are open worldwide, some only to people in one country. The listing says. micro1 also can’t hire people living in Afghanistan, Belarus, China, Cuba, DR Congo, Ethiopia, Hong Kong, Iran, Iraq, Libya, Macao, Myanmar, North Korea, Russia, Somalia, South Sudan, Sudan, Syria, Ukraine, Venezuela or Yemen.'),
@@ -131,21 +131,20 @@ FIXES = ext('https://www.micro1.ai/experts-guide/interview-troubleshooting-guide
 JOURNEY = [  # step, how long, what happens. Every fact is from micro1's own pages (see README).
     ('Pick one role and read it closely', 'Before you apply', 'Check the country, the experience and the hours. Roles open only to one country are strict about it. You get one interview attempt per listing, so start with the one that fits you best.'),
     ('Apply on micro1’s site', 'Same day', 'Our link opens the role there. Use one email address and keep to it. micro1 allows one account per person, and a second one causes problems later.'),
-    ('Take the AI interview', 'Usually 20 to 40 minutes, so set aside an hour', 'You choose the time. <a href="#prepare">Prepare first</a>, then take it within a day or two while the listing is fresh. Check your invitation email for a deadline. Your dashboard shows “Interview pending” until it’s done, and the link stops working when the role closes.'),
+    ('Take the AI interview', 'Usually 20 to 40 minutes, so set aside an hour', 'You choose the time. <a href="/interview-training">Do our short training first</a>, then take it within a day or two while the listing is fresh. Check your invitation email for a deadline. Your dashboard shows “Interview pending” until it’s done, and the link stops working when the role closes.'),
     ('Get your result', 'Often straight away, usually within 48 hours', 'If you don’t meet the bar for that role, you can ask for written feedback from your dashboard and apply for a different one.'),
     ('Prove who you are', 'Once you’ve passed', 'micro1 asks for a photo of your passport, driving licence or national ID, and a selfie. An outside company, Veriff, runs the check.'),
     ('Wait to be picked', 'As long as 30 days for each role', 'A hiring manager chooses from everyone who passed. This is where most of the waiting happens, and not everyone is picked. Keep applying to other roles that fit.'),
-    ('Accept the offer and set up', 'At your own pace', 'If you’re selected, micro1 emails you. You see the pay before you accept, and saying no doesn’t count against you. Then you sign the contract, set up payment and work through a checklist.'),
+    ('Accept the offer and set up', 'At your own pace', 'If you’re selected, micro1 emails you. You see the pay before you accept, and saying no doesn’t count against you. Then you sign the contract, set up payment and work through a checklist. <a href="#matched">What happens after you’re matched</a>'),
     ('Do the work and get paid', 'Paid twice a month', 'Most projects ask for 15 to 20 hours a week. Work done from the 1st to the 15th is paid around the 20th. Work from the 16th to the end of the month is paid around the 5th.'),
 ]
 ASKS = ['Tell me about a time you disagreed with a colleague.', 'Walk me through how you’d check this for mistakes.', 'What would you do if the information was incomplete?']
-READY = [
-    ('Do a free practice interview', 'About 18 minutes. micro1 has nearly 300, each with ten common questions to read first. Use the computer and room you’ll use on the day, so any fault shows up now. <a href="#practice">Find one for your field</a>'),
-    ('Prepare three real examples', 'Go through the skills in the listing and pick real work that shows them. For each one, know the situation, what you did, why you did it that way, and what happened. micro1’s own staff suggest this structure.'),
-    ('Practise a one-minute introduction', 'Many interviews open by asking about you. Say what you do, how long you’ve done it, and why it fits this role.'),
-    ('Set up your computer', 'Use a laptop or desktop with Chrome, not a phone. Check the camera and microphone, find a quiet room, and turn off your VPN and ad blocker.'),
+SETUP = [
+    ('Set aside an hour', 'Most take 20 to 40 minutes, but some run longer. Don’t squeeze it in before something else.'),
+    ('Use a computer with Chrome', 'A laptop or desktop, not a phone. Check the camera and microphone, sit somewhere quiet, and turn off your VPN and ad blocker.'),
     ('Get ready to share your screen', 'You share all of it, so close anything private first. When the prompt appears, choose “Entire Screen”.'),
     ('Close your AI tools and other tabs', 'The answers have to be yours. micro1 checks for outside help.'),
+    ('Practise your first minute', 'Many interviews open by asking about you. Say what you do, how long you’ve done it, and why it fits this role.'),
 ]
 DURING = [
     ('The question has three parts', 'Common. Say the parts back in your own words, then answer them one at a time.'),
@@ -168,6 +167,29 @@ PRACTICE = [  # titles and addresses from https://www.micro1.ai/interview-prep
 ]
 PREP_ALL = 'https://www.micro1.ai/interview-prep'
 practice = '<dl class="prac">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (g, ''.join(ext('%s/%s' % (PREP_ALL, u), t) for t, u in xs)) for g, xs in PRACTICE)
+LISTENS = [
+    ('Have you really done this?', 'Details show it: what you were working on, what made it hard, what you checked.'),
+    ('Can you explain your thinking?', 'The work is teaching AI systems how an expert thinks. Why you did something matters as much as what you did.'),
+    ('Do you know your limits?', 'Saying what you’d check, or who you’d ask, is what a careful professional does.'),
+    ('Can people follow you?', 'Short sentences and plain words beat jargon. Sounding clever isn’t the point.'),
+]
+PARTS = [('The situation', 'One or two sentences. Where you were and what was wrong.'), ('What you did', 'The steps you took yourself. Say “I”, not “we”.'), ('Why', 'The reason you chose that and not something else.'), ('What happened', 'The result, and what you’d do differently now.')]
+WARM = ['Tell me what you do, and how you came to do it.', 'Describe a mistake you caught before it caused a problem.', 'Tell me about a decision you made without all the information.', 'Explain something from your job to a person who has never done it.', 'Describe a time you disagreed with a colleague. What did you do?', 'Walk me through how you check your own work.', 'Tell me about a time a plan changed at the last minute.', 'What do people new to your job usually get wrong?']
+CHECK = ['I described one real situation, not what I usually do.', 'I said what I did myself.', 'I gave a reason for it.', 'I said how it turned out.', 'I stopped when I’d made my point.']
+AFTER = [
+    ('Write down what came up', 'Do it straight away. The same themes often return in the next interview.'),
+    ('If you passed', 'Finish your profile and ID check promptly, then keep applying to roles that fit. Skills you’ve passed can carry over.'),
+    ('If you didn’t', 'Ask for the feedback from your dashboard, work on one or two points from it, and apply for a different role. Some people now working on projects say publicly that they failed several before they passed.'),
+]
+MATCHED = [  # micro1 library: how-onboarding-works, what-to-expect, karma-check, deel, faqs, expert agreement
+    ('Read the offer', 'In your micro1 dashboard, under My Projects', 'The rate card shows the pay and what the project involves. Read it before you accept. You can say no and still be offered other work.'),
+    ('Sign the contract', 'Look for “It’s time to sign your contract”', 'It comes through Deel, the payroll service. Check your spam folder. Use the same email address you applied with, and choose the right country, because mistakes here delay your pay.'),
+    ('Finish the checklist', 'micro1’s staff say 48 to 72 hours, and longer on some projects', 'You set up payment, a micro1 work email and the team’s Slack chat. You may also get a background check from KarmaCheck and, for hourly work, a time tracker called Hubstaff. If the KarmaCheck email is late, micro1 says you can carry on without it.'),
+    ('Learn the project', 'Before the real tasks', 'You read the instructions and watch any training. Some projects also set practice tasks or a test you have to pass. Ask your project lead whether this time is paid.'),
+    ('Start work', 'Staff say to expect it within about a week', 'Some people say they waited longer. If nothing has moved after a week, use “Get Help” on your dashboard. Don’t just wait.'),
+]
+GOOD = ['You choose your own hours, usually around 15 to 20 a week.', 'You can keep your day job, unless it’s full-time AI or data work.', 'You can turn down an offer without losing future ones.', 'Reviewers give you feedback, so you improve as you go.']
+HARD = ['The instructions are long and exact, and every task is checked against them.', 'You’re a contractor. Tax, insurance and your own computer are down to you.', 'Work can slow down or stop when the client’s needs change, sometimes without notice.', 'You can’t share what you’re working on or who it’s for.']
 PROBLEMS = [
     ('Interview problems', [
         ('The interviewer freezes, lags or repeats a question', '<p>This one isn’t always you. micro1 has said publicly that it knows about it and is working on it. These steps are the ones it recommends, and they help some people but not everyone:</p><ol><li>Open the interview link in a private window, in Chrome or Firefox.</li><li>Restart your router, sit close to it or plug in a cable, and pause other downloads and video.</li><li>Try again at a different time of day.</li></ol><p>If it still freezes, email %s with the role, the time it happened and a screenshot. Do that before you finish the interview, because a finished one counts as your attempt.</p>' % SUPPORT),
@@ -190,7 +212,7 @@ PROBLEMS = [
 ]
 def expect():
     bars = ''.join('<i style="--i:%d"></i>' % i for i in range(17))
-    return (hero('What to expect', 'The whole journey, from choosing a role to being paid, with the slow parts and the common problems included. Interview coming up? <a href="#prepare">Start with how to prepare</a>.')
+    return (hero('What to expect', 'The whole journey, from choosing a role to being paid, with the slow parts and the common problems included. Interview coming up? <a href="/interview-training">Take the interview training</a>.')
     + '<section class="band"><div class="w two"><div class="stay"><h2>Eight steps, start to finish</h2><p class="lead">All the roles listed today are run by micro1, so this is its process. We don’t run it and can’t speed it up.</p></div><ol class="path">%s</ol></div></section>'
         % ''.join('<li><h3>%s</h3><p class="when">%s</p><p>%s</p></li>' % x for x in JOURNEY)
     + '<section class="talk on-dark" id="interview"><div class="w two"><div><h2>Inside the AI interview</h2><p class="lead">You talk, out loud, with an AI recruiter called Zara. It asks open questions about the skills in the listing, then follows up on what you say. Many people find it harder than they expected, including some with decades of experience.</p>'
@@ -199,16 +221,39 @@ def expect():
       '<div><dt>What trips people up</dt><dd>Going in unprepared. Long questions with several parts. Going quiet while you think. And general answers, when it wants one real example.</dd></div></dl></div>'
       '<div class="call rv" role="img" aria-label="Illustration of the interview: the AI recruiter asks a question out loud and you answer on camera"><div class="face"><b>Zara</b><span class="wave">%s</span></div><p class="ask">%s</p><div class="you"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="11"/><path d="M8 56a22 20 0 0 1 44 0z"/></svg><span>You answer in your own words</span><em></em></div><small>Example questions, written by us. Yours will come from the listing.</small></div></div></section>'
         % (bars, ''.join('<span style="--i:%d">%s</span>' % x for x in enumerate(ASKS)))
-    + '<section class="band" id="prepare"><div class="w two"><div class="stay"><h2>Prepare before you press start</h2><p class="lead">You get one attempt per listing. Half an hour of preparation is worth it.</p></div><ol class="ready">%s</ol></div></section>' % ''.join('<li class="rv"><h3>%s</h3><p>%s</p></li>' % x for x in READY)
-    + '<section class="band soft" id="practice"><div class="w"><h2>Practise for your field</h2><p class="lead">These are micro1’s own practice interviews. They’re free and don’t count towards an application. No exact match? The closest one still shows you how it works.</p>%s<p class="more"><a class="btn line" href="%s" target="_blank" rel="noopener">See all the practice interviews</a></p></div></section>' % (practice, PREP_ALL)
-    + '<section class="band" id="during"><div class="w two"><div class="stay"><h2>When it gets difficult</h2><p class="lead">What applicants say throws them, and what to do in the moment.</p></div>%s</div></section>' % defs(DURING)
+    + '<section class="band gold"><div class="w two"><h2>Give yourself the best chance</h2><div><p>Our free interview training takes you through it in seven short lessons, with a warm-up you can do out loud on the page.</p><div class="acts"><a class="btn" href="/interview-training">Start the training</a></div></div></div></section>'
+    + '<section class="band" id="matched"><div class="w two"><div class="stay"><h2>After you’re matched</h2><p class="lead">Being picked isn’t the finish line. There are steps to finish before any paid work, and some people stop here.</p></div><ol class="path">%s</ol></div></section>' % ''.join('<li><h3>%s</h3><p class="when">%s</p><p>%s</p></li>' % x for x in MATCHED)
+    + '<section class="band soft"><div class="w"><h2>What the work is really like</h2><div class="pair"><div><h3>What suits people</h3><ul>%s</ul></div><div><h3>What catches people out</h3><ul>%s</ul></div></div></div></section>' % tuple(''.join('<li>%s</li>' % x for x in xs) for xs in (GOOD, HARD))
+    + '<section class="band" id="fees"><div class="w two"><h2>You should never have to pay</h2><div><p>Rekrootly never charges you. micro1’s published steps don’t include a fee to apply, to be checked or to start, and it says any special software a task needs is provided at no cost to you.</p><p>If a message asks you for money, card details or a deposit to get or keep a role, don’t pay and don’t click. Check that the sender’s address ends in micro1.ai, micro1.io or micro1.co, then forward it to %s with “Suspicious email” in the subject.</p><p>One thing that’s normal: a bank or payment service can take a fee from your own pay for moving or converting it. Check that when you choose how to be paid.</p></div></div></section>' % SUPPORT
     + '<section class="band soft" id="problems"><div class="w"><h2>Common problems and how to fix them</h2><p class="lead">Some of these come from applicants who’ve written to us, the rest from micro1’s own help pages and staff.</p>%s</div></section>'
         % ''.join('<div class="two probs"><h3>%s</h3><div>%s</div></div>' % (g, ''.join('<details><summary>%s</summary><div class="fix">%s</div></details>' % q for q in qs)) for g, qs in PROBLEMS)
-    + '<section class="band"><div class="w two"><h2>Still stuck?</h2><div><p>Only micro1 can see or fix your application, so start with %s. If you’re not sure what to ask them, email us and we’ll help you work it out.</p><div class="acts"><a class="btn" href="/roles">See open roles</a>%s</div></div></div></section>' % (SUPPORT, mail('Help with my application', 'Email us', 'btn line')))
+    + '<section class="band"><div class="w two"><h2>Still stuck?</h2><div><p>Only micro1 can see or fix your application, so start with %s. If you’re not sure what to ask them, email us and we’ll help you work it out.</p><p style="margin-top:14px">Matched through our link? We’d like to hear how it went, good and bad, so we can prepare the next person better. Leave out anything your project keeps confidential.</p><div class="acts"><a class="btn" href="/roles">See open roles</a>%s</div></div></div></section>' % (SUPPORT, mail('Help with my application', 'Email us', 'btn line')))
+
+def training():
+    L = lambda n, i, h, lead, body, cls='': '<section class="band%s" id="%s"><div class="w two"><div class="stay"><h2>%d. %s</h2><p class="lead">%s</p></div><div>%s</div></div></section>' % (cls, i, n, h, lead, body)
+    ready = lambda xs: '<ol class="ready">%s</ol>' % ''.join('<li><h3>%s</h3><p>%s</p></li>' % x for x in xs)
+    names = [('listens', 'What it listens for'), ('role', 'Pick the right role'), ('examples', 'Build your examples'), ('aloud', 'Practise out loud'), ('setup', 'Set up properly'), ('during', 'Handle the hard moments'), ('after', 'After the interview')]
+    return (hero('Interview training', 'Seven short lessons to give yourself the best chance in the AI interview. Free, and nothing to sign up for. Allow about 40 minutes, including a practice interview.')
+    + '<nav class="toc" aria-label="Lessons"><ol class="w">%s</ol></nav>' % ''.join('<li><a href="#%s">%s</a></li>' % x for x in names)
+    + L(1, 'listens', 'What it listens for', 'micro1 says the interview looks at how you think, solve problems and communicate. We’d boil that down to four questions.', ready(LISTENS))
+    + L(2, 'role', 'Pick the right role', 'You get one attempt per listing, so the choice of role matters as much as the interview.', ready([
+        ('Mark every requirement', 'Copy the skills from the listing. Next to each, write “done it often”, “done it once” or “never”.'),
+        ('Go for the one you’ve lived', 'If most are “done it often”, apply. If several are “never”, look for a better match in <a href="/roles">the open roles</a>.'),
+        ('Expect to be stretched', 'Questions can go past the listing. micro1 says that’s on purpose, to see how deep your knowledge goes.')]), ' soft')
+    + L(3, 'examples', 'Build your examples', 'Prepare three real pieces of work that cover the main skills. One good example can answer several questions. micro1’s staff recommend a structure much like this one.',
+        '<ol class="parts">%s</ol><div class="versus"><div><h3>Too general</h3><p>“I’m very thorough. I always check reports carefully and I work well with my team to fix any issues.”</p></div><div class="good"><h3>Specific</h3><p>“A monthly report didn’t match the month before. I went back to the source records instead of adjusting the total, because I wanted the cause. Two entries had been counted twice. We corrected it that day, and I added a check for it.”</p></div></div><p class="note">We invented this one to show the difference. Don’t copy it. Yours has to be true, and the follow-up questions will test it.</p>' % ''.join('<li><h3>%s</h3><p>%s</p></li>' % x for x in PARTS))
+    + '<section class="talk on-dark" id="aloud"><div class="w two"><div><h2>4. Practise out loud</h2><p class="lead">Knowing the answer and saying it to a screen are different skills. Try a few here first. You get 15 seconds to think, then aim to finish within 90.</p><p class="lead">Nothing is recorded or sent. It’s only a timer.</p></div>'
+      '<div class="call warm" data-q="%s"><p class="wq">%s</p><p class="wt" role="status">Press start when you’re ready.</p><div class="wbar"><i></i></div><div class="acts"><button class="btn wgo" type="button">Start</button><button class="btn line wnext" type="button">Another question</button></div><div class="wcheck" hidden><p>How did that go?</p>%s</div></div></div></section>' % (e(json.dumps(WARM, ensure_ascii=False)), WARM[0], ''.join('<label><input type="checkbox">%s</label>' % c for c in CHECK))
+    + '<section class="band soft" id="practice"><div class="w"><h2>Then do a full practice interview</h2><p class="lead">micro1 runs these itself. They’re free, take about 18 minutes, and list common questions you can read first. No exact match? The closest one still shows you how it works.</p>%s<p class="more"><a class="btn line" href="%s" target="_blank" rel="noopener">See all the practice interviews</a></p></div></section>' % (practice, PREP_ALL)
+    + L(5, 'setup', 'Set up properly', 'Do this on the day, half an hour before. Still having trouble? See <a href="/what-to-expect#problems">common problems and fixes</a>.', ready(SETUP))
+    + L(6, 'during', 'Handle the hard moments', 'These are the things applicants say throw them. Know what you’ll do and they won’t throw you.', defs(DURING), ' soft')
+    + L(7, 'after', 'After the interview', 'Results often come straight away, and usually within 48 hours.', ready(AFTER))
+    + '<section class="band gold"><div class="w two"><h2>Ready?</h2><div><p>This training helps you show what you can already do. It can’t promise you’ll pass, and micro1 makes every decision.</p><div class="acts"><a class="btn" href="/roles">Find a role that fits</a><a class="btn line" href="/what-to-expect">See the full journey</a></div></div></div></section>')
 
 PAGES = [  # path, nav label, title, description, body
     ('/', '', 'Rekrootly | AI and data roles for people who know their job', 'Pick your profession and see open project work with AI companies. Apply straight to the company. Free to applicants.', home),
     ('/roles', 'Open roles', 'Open AI and data roles | Rekrootly', 'Search open AI training and data roles by profession: healthcare, law, software, science, languages and more. Apply on the company’s own site.', roles),
+    ('/interview-training', 'Interview training', 'Free AI interview training | Rekrootly', 'Seven short lessons to prepare for the AI interview: what it listens for, how to build your examples, and practice you can do out loud.', training),
     ('/what-to-expect', 'What to expect', 'What to expect: the AI interview and beyond | Rekrootly', 'Every step from applying to being paid, how the AI interview works, and fixes for the common problems.', expect),
     ('/about', 'About', 'About | Rekrootly', 'Who runs Rekrootly, what we do for applicants and how we are paid.', about),
     ('/questions', 'Questions', 'Questions | Rekrootly', 'Answers about AI and data roles, the application interview and how Rekrootly is paid.', questions),
