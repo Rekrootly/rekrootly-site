@@ -204,7 +204,7 @@ def doc(path, title, desc, body, robots=''):
     return '''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s">%s
-<link rel="canonical" href="%s"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="%s"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon-128.png" type="image/png" sizes="128x128"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rekrootly"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">
 <meta property="og:image" content="https://rekrootly.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#a11422">
 <link rel="stylesheet" href="/styles.css?v=%s"><script type="application/ld+json">%s</script></head>
@@ -213,7 +213,7 @@ def doc(path, title, desc, body, robots=''):
 
 def build():
     shutil.rmtree(P, ignore_errors=True); os.makedirs(P)
-    for f in ['logo.png', 'logo-email.png', 'jude.png', 'jude-photo.png', 'apple-touch-icon.png', 'og-image.png', 'favicon.svg', 'roles.json']: shutil.copy(S + '/' + f, P)
+    for f in ['logo.png', 'logo-email.png', 'jude.png', 'jude-photo.png', 'apple-touch-icon.png', 'og-image.png', 'favicon.ico', 'favicon-96.png', 'favicon-128.png', 'roles.json']: shutil.copy(S + '/' + f, P)
     shutil.copytree(S + '/fonts', P + '/fonts')
     w = lambda n, t: open(P + '/' + n, 'w', encoding='utf-8').write(t)
     for path, _, title, desc, fn in PAGES: w((path.strip('/') or 'index') + '.html', doc(path, title, desc, fn()))
