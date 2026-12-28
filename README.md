@@ -14,6 +14,8 @@ Read on 28 Dec 2026. Recheck them if micro1 changes its process.
 
 - Steps, statuses, ID check, onboarding, pay dates, official email addresses: https://library.micro1.ai (introduction, talent-dashboard-statuses, id-verification, how-onboarding-works, payroll-policy, faqs, our-official-domains)
 - Interview content: https://www.micro1.ai/ai-interview-guide and https://www.micro1.ai/interview-questions
+- Practice interviews (length, fields, ten questions each): https://www.micro1.ai/interview-prep
+- What applicants find hard, and micro1 staff's answers (structure your examples, think first, questions go beyond the listing on purpose): r/micro1_ai threads 1tnru7j, 1wu1bsr, 1uqm2xr, 1wxm37k, 1xy71kv. Applicant reports, not micro1 policy: introduction question, silence cut-offs, one interview running to an hour, a deadline in the invitation email.
 - Interview won't load: https://www.micro1.ai/experts-guide/interview-troubleshooting-guide
 - Freezing interviews, screen sharing, one attempt per listing: micro1 staff posts on https://www.reddit.com/r/micro1_ai
 - Countries micro1 can't hire from: https://www.micro1.ai/experts

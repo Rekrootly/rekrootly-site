@@ -34,9 +34,11 @@ def defs(ds): return '<dl class="defs">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%
 
 STEPS = [
     ('Pick a role that matches your work', 'Each listing sets out the experience, location and hours it needs. Read those first. They are strict about them.'),
-    ('Apply on the company’s own site', 'The link takes you straight there. Expect a short interview with an AI recruiter, about 20 to 40 minutes, that you can take any time.'),
+    ('Apply on the company’s own site', 'The link takes you straight there. Then comes a recorded interview with an AI recruiter, usually 20 to 40 minutes. Many people find it harder than they expected, so <a href="/what-to-expect#prepare">prepare first</a>.'),
     ('The company decides', 'Passing the interview puts you in the running. It isn’t a job offer. If they pick you for a project, you agree the terms with them directly.'),
 ]
+NEXT = '<p class="acts"><a class="btn" href="/what-to-expect#prepare">Prepare for the interview</a><a class="btn line" href="/what-to-expect">See the full journey</a></p>'
+PREP = '<p class="prep">Applying includes an AI interview, and you get one attempt per role. <a href="/what-to-expect#prepare">Read how to prepare</a> before you start.</p>'
 SCENES = [
     # a listing, read line by line
     '<svg viewBox="0 0 340 220" aria-hidden="true"><rect x="70" y="26" width="200" height="190" rx="12" fill="#fff"/><rect x="90" y="46" width="104" height="11" rx="5" fill="#a11422"/><g class="s-scan"><rect x="80" y="70" width="180" height="36" rx="8" fill="#f3e2b8"/></g>'
@@ -64,7 +66,7 @@ Q_AI = [
     ('Who do I apply to?', 'The company running the project. Every role link opens its own application page. We don’t see your application or your interview.'),
     ('What does it cost me?', 'Nothing. You never pay Rekrootly. The company may pay us a referral fee if you’re hired through our link.'),
     ('Is this a job or freelance work?', 'Mostly contract work, by the project. Hours vary and a project can end. A few roles are full-time, and those listings say so. Tax on contract work is usually yours to sort out.'),
-    ('What is the interview like?', 'It’s with an AI recruiter, on video, and takes about 20 to 40 minutes. Have two or three real examples from your work ready. <a href="/what-to-expect#interview">What happens in the interview</a>'),
+    ('What is the interview like?', 'It’s with an AI recruiter, on video, and usually takes 20 to 40 minutes. The questions can go deeper than the listing suggests. Do a free practice one and have a few real examples from your work ready. <a href="/what-to-expect#prepare">How to prepare</a>'),
     ('The interview froze or won’t load. What do I do?', 'Use Chrome on a computer, open the link in a private window and turn off any VPN or ad blocker. <a href="/what-to-expect#problems">All the common problems and fixes</a>'),
     ('I passed the interview. Why have I heard nothing?', 'Passing puts you in the pool for matching roles. Projects then choose from that pool, and some people wait or are never picked. Applying to new roles that fit you gives you more to be considered for.'),
     ('Which countries are the roles open to?', 'It depends on the role. Some are open worldwide, some only to people in one country. The listing says. micro1 also can’t hire people living in Afghanistan, Belarus, China, Cuba, DR Congo, Ethiopia, Hong Kong, Iran, Iraq, Libya, Macao, Myanmar, North Korea, Russia, Somalia, South Sudan, Sudan, Syria, Ukraine, Venezuela or Yemen.'),
@@ -79,8 +81,8 @@ def home():
             '<p class="lead">Pick what you do, see the project work that’s open, and apply straight to the company.</p>'
             '<p class="fee">Free to you. The company may pay us a referral fee if you’re hired through our link.</p></div></section>'
             '<div class="deck w" id="expert-roles"><div class="finder"><div class="fields"><h2>What do you do?</h2><div class="chips" role="group" aria-label="Choose your field"></div></div>'
-            '<div class="pane"><h3 class="top"><span class="num">%d</span> <span class="what">open roles in healthcare</span></h3><ul class="rows">%s</ul><a class="btn" href="/roles#health">See all %d roles</a></div></div>%s</div>' % (RIB, len(f), rows(f[:5]), len(f), FRESH)
-    + '<section class="band" id="how"><div class="w"><h2 class="rv">How it works</h2><p class="lead rv">The work is checking, correcting and improving what AI systems produce, using what you already know.</p>%s<p class="more rv"><a class="btn line" href="/what-to-expect">See the full journey</a></p></div></section>' % steps
+            '<div class="pane"><h3 class="top"><span class="num">%d</span> <span class="what">open roles in healthcare</span></h3><ul class="rows">%s</ul><a class="btn" href="/roles#health">See all %d roles</a>%s</div></div>%s</div>' % (RIB, len(f), rows(f[:5]), len(f), PREP, FRESH)
+    + '<section class="band" id="how"><div class="w"><h2 class="rv">How it works</h2><p class="lead rv">The work is checking, correcting and improving what AI systems produce, using what you already know.</p>%s%s</div></section>' % (steps, NEXT)
     + PAID_BAND
     + '<section class="band"><div class="w two"><div class="rv"><h2>Before you apply</h2><p class="lead"><a href="/questions">All questions</a></p></div><div class="rv">%s</div></div></section>' % faq(Q_AI[:6]))
 
@@ -88,9 +90,9 @@ def roles():
     opts = '<option value="">All fields</option>' + ''.join('<option value="%s">%s</option>' % kv for kv in FIELDS.items())
     return (hero('Open AI and data roles', 'Project work for people with real experience in their field. Every link opens the role on the company’s own site, where you apply.')
     + '''<section class="band"><div class="w"><div class="tools"><label for="q">Search<input id="q" type="search" placeholder="Try nurse, tax or Python" autocomplete="off"></label>
-<label for="field">Field<select id="field">%s</select></label></div><p class="count" id="count" role="status">The newest open roles</p>%s
-<ul class="rows" id="list">%s</ul><p class="more"><button class="btn line" id="more" type="button" hidden>Show more roles</button></p></div></section>''' % (opts, FRESH, rows(ROLES['roles'][:30]))
-    + '<section class="band soft"><div class="w"><h2>What happens when you apply</h2>%s<p class="more"><a class="btn line" href="/what-to-expect">See the full journey</a></p></div></section>' % steps
+<label for="field">Field<select id="field">%s</select></label></div><p class="count" id="count" role="status">The newest open roles</p>%s%s
+<ul class="rows" id="list">%s</ul><p class="more"><button class="btn line" id="more" type="button" hidden>Show more roles</button></p></div></section>''' % (opts, FRESH, PREP, rows(ROLES['roles'][:30]))
+    + '<section class="band soft"><div class="w"><h2>What happens when you apply</h2>%s%s</div></section>' % (steps, NEXT)
     + '''<section class="band"><div class="w two"><h2>Where these roles come from</h2><div><h3>micro1</h3><p>All the roles listed today are run by micro1, which supplies expert-checked training data to AI companies. We’re an independent referrer. We don’t work for micro1 or speak for it.</p>
 <p style="margin-top:14px">We add another platform only once we’ve read its referral rules and can send you straight to its roles.</p></div></div></section>'''
     + PAID_BAND)
@@ -129,7 +131,7 @@ FIXES = ext('https://www.micro1.ai/experts-guide/interview-troubleshooting-guide
 JOURNEY = [  # step, how long, what happens. Every fact is from micro1's own pages (see README).
     ('Pick one role and read it closely', 'Before you apply', 'Check the country, the experience and the hours. Roles open only to one country are strict about it. You get one interview attempt per listing, so start with the one that fits you best.'),
     ('Apply on micro1’s site', 'Same day', 'Our link opens the role there. Use one email address and keep to it. micro1 allows one account per person, and a second one causes problems later.'),
-    ('Take the AI interview', '20 to 40 minutes', 'You take it when it suits you. Your dashboard shows “Interview pending” until it’s done, and the link stops working when the role closes.'),
+    ('Take the AI interview', 'Usually 20 to 40 minutes, so set aside an hour', 'You choose the time. <a href="#prepare">Prepare first</a>, then take it within a day or two while the listing is fresh. Check your invitation email for a deadline. Your dashboard shows “Interview pending” until it’s done, and the link stops working when the role closes.'),
     ('Get your result', 'Often straight away, usually within 48 hours', 'If you don’t meet the bar for that role, you can ask for written feedback from your dashboard and apply for a different one.'),
     ('Prove who you are', 'Once you’ve passed', 'micro1 asks for a photo of your passport, driving licence or national ID, and a selfie. An outside company, Veriff, runs the check.'),
     ('Wait to be picked', 'As long as 30 days for each role', 'A hiring manager chooses from everyone who passed. This is where most of the waiting happens, and not everyone is picked. Keep applying to other roles that fit.'),
@@ -138,19 +140,41 @@ JOURNEY = [  # step, how long, what happens. Every fact is from micro1's own pag
 ]
 ASKS = ['Tell me about a time you disagreed with a colleague.', 'Walk me through how you’d check this for mistakes.', 'What would you do if the information was incomplete?']
 READY = [
-    ('Use a computer, not a phone', 'Chrome is the safest choice. Have your camera, microphone and a quiet room ready.'),
-    ('Expect to share your whole screen', 'Close anything private first. When the prompt appears, choose “Entire Screen”.'),
-    ('Turn off your VPN and ad blocker', 'They’re a common reason the interview won’t load. Switch them back on afterwards.'),
-    ('Prepare from the listing', 'Take each requirement and have one real example ready: what you did, why, and what happened.'),
-    ('Do a practice run', 'micro1 has a free %s. Use the same computer and room, so any fault shows up there first.' % ext('https://www.micro1.ai/interview-prep', 'practice interview')),
+    ('Do a free practice interview', 'About 18 minutes. micro1 has nearly 300, each with ten common questions to read first. Use the computer and room you’ll use on the day, so any fault shows up now. <a href="#practice">Find one for your field</a>'),
+    ('Prepare three real examples', 'Go through the skills in the listing and pick real work that shows them. For each one, know the situation, what you did, why you did it that way, and what happened. micro1’s own staff suggest this structure.'),
+    ('Practise a one-minute introduction', 'Many interviews open by asking about you. Say what you do, how long you’ve done it, and why it fits this role.'),
+    ('Set up your computer', 'Use a laptop or desktop with Chrome, not a phone. Check the camera and microphone, find a quiet room, and turn off your VPN and ad blocker.'),
+    ('Get ready to share your screen', 'You share all of it, so close anything private first. When the prompt appears, choose “Entire Screen”.'),
+    ('Close your AI tools and other tabs', 'The answers have to be yours. micro1 checks for outside help.'),
 ]
+DURING = [
+    ('The question has three parts', 'Common. Say the parts back in your own words, then answer them one at a time.'),
+    ('You didn’t understand it', 'Ask Zara to explain or to put it more simply. If it’s still unclear, say how you’ve understood it and answer that.'),
+    ('You need time to think', 'Say so out loud: “Let me think about that for a moment.” A silence can be taken as the end of your answer, and how long Zara waits varies.'),
+    ('It cuts you off', 'Finish the point at the start of your next answer, then move on.'),
+    ('You don’t know', 'Say so, then explain how you’d find out or who you’d ask. Bluffing tends to bring harder follow-up questions.'),
+    ('It asks beyond the listing', 'That’s deliberate. micro1 says it’s testing how deep your knowledge goes and how you might grow, so one hard question doesn’t mean you’re failing.'),
+    ('It keeps asking follow-ups', 'It builds on what you say. Keep answers to the point, and only bring up things you’re happy to be asked about.'),
+]
+PRACTICE = [  # titles and addresses from https://www.micro1.ai/interview-prep
+    ('Healthcare', [('Nurse practitioner', 'nurse-practitioner-interview-questions'), ('Patient care', 'patient-care-technician-interview-questions'), ('Healthcare expert', 'healthcare-expert'), ('Clinical research', 'clinical-research-scientist-interview-questions')]),
+    ('Law', [('Legal expert', 'legal-expert'), ('Litigation lawyer', 'litigation-lawyer-interview-questions'), ('Contracts', 'contract-advisor-interview-questions')]),
+    ('Software, AI and data', [('Python developer', 'python-developer-interview-questions'), ('AI engineer', 'ai-engineer-interview-questions'), ('Data annotation', 'data-annotation'), ('Data analyst', 'data-analyst-interview-questions')]),
+    ('Finance and tax', [('Accountant', 'accountant-interview-questions'), ('Tax accountant', 'tax-accountant-interview-questions'), ('Financial analyst', 'financial-analyst-interview-questions')]),
+    ('Business', [('Operations analyst', 'business-operations-analyst-interview-questions'), ('Project manager', 'project-manager-interview-questions'), ('Process improvement', 'process-improvement-analyst-interview-questions')]),
+    ('Engineering and trades', [('Civil engineer', 'civil-engineer-interview-questions'), ('Maintenance technician', 'maintenance-technician-interview-questions'), ('Insurance broker', 'insurance-broker-interview-questions')]),
+    ('Education and writing', [('Classroom teacher', 'classroom-teacher-interview-questions'), ('Curriculum developer', 'curriculum-developer-interview-questions'), ('Content writer', 'content-writer-interview-questions')]),
+    ('Design and media', [('Graphic designer', 'graphic-designer-interview-questions'), ('Animation artist', 'animation-artist-interview-questions'), ('Audio designer', 'audio-designer-interview-questions')]),
+]
+PREP_ALL = 'https://www.micro1.ai/interview-prep'
+practice = '<dl class="prac">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (g, ''.join(ext('%s/%s' % (PREP_ALL, u), t) for t, u in xs)) for g, xs in PRACTICE)
 PROBLEMS = [
     ('Interview problems', [
         ('The interviewer freezes, lags or repeats a question', '<p>This one isn’t always you. micro1 has said publicly that it knows about it and is working on it. These steps are the ones it recommends, and they help some people but not everyone:</p><ol><li>Open the interview link in a private window, in Chrome or Firefox.</li><li>Restart your router, sit close to it or plug in a cable, and pause other downloads and video.</li><li>Try again at a different time of day.</li></ol><p>If it still freezes, email %s with the role, the time it happened and a screenshot. Do that before you finish the interview, because a finished one counts as your attempt.</p>' % SUPPORT),
         ('The interview page won’t load', '<p>Something on your computer or network is usually blocking it. Work down this list and stop when it loads:</p><ol><li>Press “Try again”, then reload the page.</li><li>Open the link in a private window.</li><li>Switch to Chrome or Edge.</li><li>Turn off your VPN and ad blocker.</li><li>Connect through your phone’s hotspot. If that works, your usual network is blocking it.</li></ol><p>micro1’s %s has steps for each antivirus program.</p>' % FIXES),
         ('It won’t accept my screen share', '<p>Use Chrome on a laptop or desktop. Choose “Entire Screen” and click the picture of the screen so it’s highlighted before you press Share. On a Mac, first allow Chrome under System Settings, Privacy &amp; Security, Screen Recording, then restart Chrome.</p>'),
         ('I started but didn’t finish', '<p>Log in to your %s. If the role says “Interview pending”, click it to get your link back. “Application incomplete” means the role closed first, so pick another one.</p>' % TALENT),
-        ('I didn’t pass. Can I try again?', '<p>Not for the same listing. You can apply to other roles, including similar ones. Click the application marked “Did not qualify” on your dashboard to ask for feedback, and use it before the next one.</p>'),
+        ('I didn’t pass. Can I try again?', '<p>Not for the same listing. You can apply to other roles, including similar ones. Click the application marked “Did not qualify” on your dashboard to ask for feedback, and use it before the next one. Failing the first one is common. Some people now working on projects say publicly that they failed several before they passed.</p>'),
     ]),
     ('Waiting and results', [
         ('It says my application is being reviewed. Do I need to do anything?', '<p>No, and you don’t need to apply again. “Under review” should clear within 48 hours. “Hiring manager reviewing” can take 30 days. In the meantime, apply to other roles that fit you.</p>'),
@@ -166,17 +190,19 @@ PROBLEMS = [
 ]
 def expect():
     bars = ''.join('<i style="--i:%d"></i>' % i for i in range(17))
-    return (hero('What to expect', 'The whole journey, from choosing a role to being paid, with the slow parts and the common problems included.')
+    return (hero('What to expect', 'The whole journey, from choosing a role to being paid, with the slow parts and the common problems included. Interview coming up? <a href="#prepare">Start with how to prepare</a>.')
     + '<section class="band"><div class="w two"><div class="stay"><h2>Eight steps, start to finish</h2><p class="lead">All the roles listed today are run by micro1, so this is its process. We don’t run it and can’t speed it up.</p></div><ol class="path">%s</ol></div></section>'
         % ''.join('<li><h3>%s</h3><p class="when">%s</p><p>%s</p></li>' % x for x in JOURNEY)
-    + '<section class="talk on-dark" id="interview"><div class="w two"><div><h2>Inside the AI interview</h2><p class="lead">You talk, out loud, with an AI recruiter called Zara. It asks open questions about the skills in the listing, then follows up on what you say.</p>'
+    + '<section class="talk on-dark" id="interview"><div class="w two"><div><h2>Inside the AI interview</h2><p class="lead">You talk, out loud, with an AI recruiter called Zara. It asks open questions about the skills in the listing, then follows up on what you say. Many people find it harder than they expected, including some with decades of experience.</p>'
       '<dl class="defs"><div><dt>What it asks</dt><dd>How you’d handle real situations in your job. Technical roles can add a coding task, and annotation roles a short labelling exercise.</dd></div>'
       '<div><dt>What it records</dt><dd>Your voice, your camera and your screen. People at micro1 can review the recording.</dd></div>'
-      '<div><dt>What trips people up</dt><dd>Long silences, which can sound like you’ve finished. General answers, when it wants one real example. And using AI tools or other tabs, which micro1 checks for.</dd></div></dl></div>'
+      '<div><dt>What trips people up</dt><dd>Going in unprepared. Long questions with several parts. Going quiet while you think. And general answers, when it wants one real example.</dd></div></dl></div>'
       '<div class="call rv" role="img" aria-label="Illustration of the interview: the AI recruiter asks a question out loud and you answer on camera"><div class="face"><b>Zara</b><span class="wave">%s</span></div><p class="ask">%s</p><div class="you"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="11"/><path d="M8 56a22 20 0 0 1 44 0z"/></svg><span>You answer in your own words</span><em></em></div><small>Example questions, written by us. Yours will come from the listing.</small></div></div></section>'
         % (bars, ''.join('<span style="--i:%d">%s</span>' % x for x in enumerate(ASKS)))
-    + '<section class="band"><div class="w two"><div class="stay"><h2>Before you press start</h2><p class="lead">A little setting up avoids many of the problems below.</p></div><ol class="ready">%s</ol></div></section>' % ''.join('<li class="rv"><h3>%s</h3><p>%s</p></li>' % x for x in READY)
-    + '<section class="band soft" id="problems"><div class="w"><h2>Common problems and how to fix them</h2><p class="lead">Some of these come from applicants who’ve written to us, the rest from micro1’s own help pages.</p>%s</div></section>'
+    + '<section class="band" id="prepare"><div class="w two"><div class="stay"><h2>Prepare before you press start</h2><p class="lead">You get one attempt per listing. Half an hour of preparation is worth it.</p></div><ol class="ready">%s</ol></div></section>' % ''.join('<li class="rv"><h3>%s</h3><p>%s</p></li>' % x for x in READY)
+    + '<section class="band soft" id="practice"><div class="w"><h2>Practise for your field</h2><p class="lead">These are micro1’s own practice interviews. They’re free and don’t count towards an application. No exact match? The closest one still shows you how it works.</p>%s<p class="more"><a class="btn line" href="%s" target="_blank" rel="noopener">See all the practice interviews</a></p></div></section>' % (practice, PREP_ALL)
+    + '<section class="band" id="during"><div class="w two"><div class="stay"><h2>When it gets difficult</h2><p class="lead">What applicants say throws them, and what to do in the moment.</p></div>%s</div></section>' % defs(DURING)
+    + '<section class="band soft" id="problems"><div class="w"><h2>Common problems and how to fix them</h2><p class="lead">Some of these come from applicants who’ve written to us, the rest from micro1’s own help pages and staff.</p>%s</div></section>'
         % ''.join('<div class="two probs"><h3>%s</h3><div>%s</div></div>' % (g, ''.join('<details><summary>%s</summary><div class="fix">%s</div></details>' % q for q in qs)) for g, qs in PROBLEMS)
     + '<section class="band"><div class="w two"><h2>Still stuck?</h2><div><p>Only micro1 can see or fix your application, so start with %s. If you’re not sure what to ask them, email us and we’ll help you work it out.</p><div class="acts"><a class="btn" href="/roles">See open roles</a>%s</div></div></div></section>' % (SUPPORT, mail('Help with my application', 'Email us', 'btn line')))
 
@@ -229,7 +255,7 @@ def preview(out):
     body = header('') + '<main id="main">%s</main>' % ''.join('<div data-page="%s"%s>%s</div>' % (p, '' if p == '/' else ' hidden', fn()) for p, _, _, _, fn in PAGES) + FOOT
     body = body.replace('src="/logo.png"', 'src="%s"' % uri('logo.png', 'image/png')).replace('src="/jude-photo.png"', 'src="%s"' % uri('jude-photo.png', 'image/png'))
     nav = '''{const go=(p,f)=>{const t=[...document.querySelectorAll('[data-page]')];if(!t.some(x=>x.dataset.page===p))return;t.forEach(x=>x.hidden=x.dataset.page!==p);
-document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('nav.main').classList.remove('open');if(p==='/roles')window.rekSetField(f||'');dispatchEvent(new Event('resize'));document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);if(p==='/'&&f)document.getElementById(f)?.scrollIntoView()};
+document.querySelectorAll('nav.main a').forEach(a=>a.getAttribute('href')===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('nav.main').classList.remove('open');if(p==='/roles')window.rekSetField(f||'');dispatchEvent(new Event('resize'));document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);if(p!=='/roles'&&f)document.getElementById(f)?.scrollIntoView()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a)return;e.preventDefault();const [p,f]=a.getAttribute('href').split('#');document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(()=>go(p,f)):go(p,f);history.replaceState(null,'','#'+(p.slice(1)||'home'))});
 const h=location.hash.slice(1);if(h&&h!=='home')go('/'+h)}'''
     open(out, 'w', encoding='utf-8').write('<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rekrootly site preview</title><meta name="claude:search" content="Private preview of the rebuilt Rekrootly recruitment website. Click through its pages, choose a profession and search open AI and data roles. Crimson, gold and black with a serif headline.">'
