@@ -8,7 +8,7 @@
 
 Pages are flat files (roles.html is served at /roles), so /privacy.html links already sent to applicants keep working.
 """
-import base64, hashlib, html, json, os, re, shutil, sys
+import base64, datetime, hashlib, html, json, os, re, shutil, sys
 R = os.path.dirname(os.path.abspath(__file__)); S = R + '/src'; P = R + '/public'
 e = html.escape
 read = lambda f: open(f, encoding='utf-8').read()
@@ -64,10 +64,13 @@ Q_AI = [
     ('Who do I apply to?', 'The company running the project. Every role link opens its own application page. We don’t see your application or your interview.'),
     ('What does it cost me?', 'Nothing. You never pay Rekrootly. The company may pay us a referral fee if you’re hired through our link.'),
     ('Is this a job or freelance work?', 'Mostly contract work, by the project. Hours vary and a project can end. A few roles are full-time, and those listings say so. Tax on contract work is usually yours to sort out.'),
-    ('What is the interview like?', 'It’s with an AI recruiter, on video, and takes about 20 to 40 minutes. Have two or three real examples from your work ready. micro1 publishes <a href="https://www.micro1.ai/ai-interview-guide" target="_blank" rel="noopener">its own interview guide</a>.'),
+    ('What is the interview like?', 'It’s with an AI recruiter, on video, and takes about 20 to 40 minutes. Have two or three real examples from your work ready. <a href="/what-to-expect#interview">What happens in the interview</a>'),
+    ('The interview froze or won’t load. What do I do?', 'Use Chrome on a computer, open the link in a private window and turn off any VPN or ad blocker. <a href="/what-to-expect#problems">All the common problems and fixes</a>'),
     ('I passed the interview. Why have I heard nothing?', 'Passing puts you in the pool for matching roles. Projects then choose from that pool, and some people wait or are never picked. Applying to new roles that fit you gives you more to be considered for.'),
-    ('Which countries are the roles open to?', 'It depends on the role. Some are open worldwide, some only to people in one country. The listing says.'),
+    ('Which countries are the roles open to?', 'It depends on the role. Some are open worldwide, some only to people in one country. The listing says. micro1 also can’t hire people living in Afghanistan, Belarus, China, Cuba, DR Congo, Ethiopia, Hong Kong, Iran, Iraq, Libya, Macao, Myanmar, North Korea, Russia, Somalia, South Sudan, Sudan, Syria, Ukraine, Venezuela or Yemen.'),
 ]
+ON = datetime.date.fromisoformat(ROLES['updated'][:10])
+FRESH = '<p class="fresh" role="note">List checked on %d %s.</p>' % (ON.day, ON.strftime('%B %Y'))   # site.js replaces this with the live time
 PAID_BAND = '<section class="band gold"><div class="w two"><div class="rv"><h2>How we’re paid</h2><p>%s</p></div>%s</div></section>' % (PAID, FLOW)
 
 def home():
@@ -76,18 +79,18 @@ def home():
             '<p class="lead">Pick what you do, see the project work that’s open, and apply straight to the company.</p>'
             '<p class="fee">Free to you. The company may pay us a referral fee if you’re hired through our link.</p></div></section>'
             '<div class="deck w" id="expert-roles"><div class="finder"><div class="fields"><h2>What do you do?</h2><div class="chips" role="group" aria-label="Choose your field"></div></div>'
-            '<div class="pane"><div class="top"><span class="num">%d</span><h3>open in healthcare</h3></div><ul class="rows">%s</ul><a class="btn" href="/roles#health">See all %d roles</a></div></div></div>' % (RIB, len(f), rows(f[:5]), len(f))
-    + '<section class="band" id="how"><div class="w"><h2 class="rv">How it works</h2><p class="lead rv">The work is checking, correcting and improving what AI systems produce, using what you already know.</p>%s</div></section>' % steps
+            '<div class="pane"><h3 class="top"><span class="num">%d</span> <span class="what">open roles in healthcare</span></h3><ul class="rows">%s</ul><a class="btn" href="/roles#health">See all %d roles</a></div></div>%s</div>' % (RIB, len(f), rows(f[:5]), len(f), FRESH)
+    + '<section class="band" id="how"><div class="w"><h2 class="rv">How it works</h2><p class="lead rv">The work is checking, correcting and improving what AI systems produce, using what you already know.</p>%s<p class="more rv"><a class="btn line" href="/what-to-expect">See the full journey</a></p></div></section>' % steps
     + PAID_BAND
-    + '<section class="band"><div class="w two"><div class="rv"><h2>Before you apply</h2><p class="lead"><a href="/questions">All questions</a></p></div><div class="rv">%s</div></div></section>' % faq(Q_AI[:5]))
+    + '<section class="band"><div class="w two"><div class="rv"><h2>Before you apply</h2><p class="lead"><a href="/questions">All questions</a></p></div><div class="rv">%s</div></div></section>' % faq(Q_AI[:6]))
 
 def roles():
     opts = '<option value="">All fields</option>' + ''.join('<option value="%s">%s</option>' % kv for kv in FIELDS.items())
     return (hero('Open AI and data roles', 'Project work for people with real experience in their field. Every link opens the role on the company’s own site, where you apply.')
     + '''<section class="band"><div class="w"><div class="tools"><label for="q">Search<input id="q" type="search" placeholder="Try nurse, tax or Python" autocomplete="off"></label>
-<label for="field">Field<select id="field">%s</select></label></div><p class="count" id="count" role="status">The newest open roles</p>
-<ul class="rows" id="list">%s</ul><p class="more"><button class="btn line" id="more" type="button" hidden>Show more roles</button></p></div></section>''' % (opts, rows(ROLES['roles'][:30]))
-    + '<section class="band soft"><div class="w"><h2>What happens when you apply</h2>%s</div></section>' % steps
+<label for="field">Field<select id="field">%s</select></label></div><p class="count" id="count" role="status">The newest open roles</p>%s
+<ul class="rows" id="list">%s</ul><p class="more"><button class="btn line" id="more" type="button" hidden>Show more roles</button></p></div></section>''' % (opts, FRESH, rows(ROLES['roles'][:30]))
+    + '<section class="band soft"><div class="w"><h2>What happens when you apply</h2>%s<p class="more"><a class="btn line" href="/what-to-expect">See the full journey</a></p></div></section>' % steps
     + '''<section class="band"><div class="w two"><h2>Where these roles come from</h2><div><h3>micro1</h3><p>All the roles listed today are run by micro1, which supplies expert-checked training data to AI companies. We’re an independent referrer. We don’t work for micro1 or speak for it.</p>
 <p style="margin-top:14px">We add another platform only once we’ve read its referral rules and can send you straight to its roles.</p></div></div></section>'''
     + PAID_BAND)
@@ -119,9 +122,68 @@ def privacy():
       ('Your rights', 'You can ask to see, correct or delete the personal data we hold about you, or object to how we use it. Email %s. If you’re unhappy with how we’ve handled your data, you can complain to the Information Commissioner’s Office at ico.org.uk.' % MAIL)]
     return hero('Privacy notice', 'Last updated 28 December 2026') + '<section class="band"><div class="w prose">%s</div></section>' % ''.join('<h2>%s</h2><p>%s</p>' % x for x in b)
 
+ext = lambda u, t: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, t)
+TALENT = ext('https://talent.micro1.ai/login', 'micro1 dashboard')
+SUPPORT = '<a href="mailto:support@micro1.ai">support@micro1.ai</a>'
+FIXES = ext('https://www.micro1.ai/experts-guide/interview-troubleshooting-guide', 'troubleshooting guide')
+JOURNEY = [  # step, how long, what happens. Every fact is from micro1's own pages (see README).
+    ('Pick one role and read it closely', 'Before you apply', 'Check the country, the experience and the hours. Roles open only to one country are strict about it. You get one interview attempt per listing, so start with the one that fits you best.'),
+    ('Apply on micro1’s site', 'Same day', 'Our link opens the role there. Use one email address and keep to it. micro1 allows one account per person, and a second one causes problems later.'),
+    ('Take the AI interview', '20 to 40 minutes', 'You take it when it suits you. Your dashboard shows “Interview pending” until it’s done, and the link stops working when the role closes.'),
+    ('Get your result', 'Often straight away, usually within 48 hours', 'If you don’t meet the bar for that role, you can ask for written feedback from your dashboard and apply for a different one.'),
+    ('Prove who you are', 'Once you’ve passed', 'micro1 asks for a photo of your passport, driving licence or national ID, and a selfie. An outside company, Veriff, runs the check.'),
+    ('Wait to be picked', 'As long as 30 days for each role', 'A hiring manager chooses from everyone who passed. This is where most of the waiting happens, and not everyone is picked. Keep applying to other roles that fit.'),
+    ('Accept the offer and set up', 'At your own pace', 'If you’re selected, micro1 emails you. You see the pay before you accept, and saying no doesn’t count against you. Then you sign the contract, set up payment and work through a checklist.'),
+    ('Do the work and get paid', 'Paid twice a month', 'Most projects ask for 15 to 20 hours a week. Work done from the 1st to the 15th is paid around the 20th. Work from the 16th to the end of the month is paid around the 5th.'),
+]
+ASKS = ['Tell me about a time you disagreed with a colleague.', 'Walk me through how you’d check this for mistakes.', 'What would you do if the information was incomplete?']
+READY = [
+    ('Use a computer, not a phone', 'Chrome is the safest choice. Have your camera, microphone and a quiet room ready.'),
+    ('Expect to share your whole screen', 'Close anything private first. When the prompt appears, choose “Entire Screen”.'),
+    ('Turn off your VPN and ad blocker', 'They’re a common reason the interview won’t load. Switch them back on afterwards.'),
+    ('Prepare from the listing', 'Take each requirement and have one real example ready: what you did, why, and what happened.'),
+    ('Do a practice run', 'micro1 has a free %s. Use the same computer and room, so any fault shows up there first.' % ext('https://www.micro1.ai/interview-prep', 'practice interview')),
+]
+PROBLEMS = [
+    ('Interview problems', [
+        ('The interviewer freezes, lags or repeats a question', '<p>This one isn’t always you. micro1 has said publicly that it knows about it and is working on it. These steps are the ones it recommends, and they help some people but not everyone:</p><ol><li>Open the interview link in a private window, in Chrome or Firefox.</li><li>Restart your router, sit close to it or plug in a cable, and pause other downloads and video.</li><li>Try again at a different time of day.</li></ol><p>If it still freezes, email %s with the role, the time it happened and a screenshot. Do that before you finish the interview, because a finished one counts as your attempt.</p>' % SUPPORT),
+        ('The interview page won’t load', '<p>Something on your computer or network is usually blocking it. Work down this list and stop when it loads:</p><ol><li>Press “Try again”, then reload the page.</li><li>Open the link in a private window.</li><li>Switch to Chrome or Edge.</li><li>Turn off your VPN and ad blocker.</li><li>Connect through your phone’s hotspot. If that works, your usual network is blocking it.</li></ol><p>micro1’s %s has steps for each antivirus program.</p>' % FIXES),
+        ('It won’t accept my screen share', '<p>Use Chrome on a laptop or desktop. Choose “Entire Screen” and click the picture of the screen so it’s highlighted before you press Share. On a Mac, first allow Chrome under System Settings, Privacy &amp; Security, Screen Recording, then restart Chrome.</p>'),
+        ('I started but didn’t finish', '<p>Log in to your %s. If the role says “Interview pending”, click it to get your link back. “Application incomplete” means the role closed first, so pick another one.</p>' % TALENT),
+        ('I didn’t pass. Can I try again?', '<p>Not for the same listing. You can apply to other roles, including similar ones. Click the application marked “Did not qualify” on your dashboard to ask for feedback, and use it before the next one.</p>'),
+    ]),
+    ('Waiting and results', [
+        ('It says my application is being reviewed. Do I need to do anything?', '<p>No, and you don’t need to apply again. “Under review” should clear within 48 hours. “Hiring manager reviewing” can take 30 days. In the meantime, apply to other roles that fit you.</p>'),
+        ('I passed but I’ve had no work', '<p>Passing makes you eligible. It doesn’t promise a project. Keep your profile current, and apply to new listings as they appear. Skills you’ve already passed carry over, so later interviews can be shorter or skipped.</p>'),
+        ('The role I was sent is only open in another country', '<p>Search <a href="/roles">the open roles</a> for one that takes people where you live. Each listing says. There are also some countries micro1 can’t hire from at all, which are listed in <a href="/questions">our questions</a>.</p>'),
+    ]),
+    ('ID, emails and pay', [
+        ('My ID check failed', '<p>Use the physical document, in date, with the same name as your application. Photos of a screen, copies and digital IDs are refused. Take the selfie in good light without glasses. If it keeps failing, email %s.</p>' % SUPPORT),
+        ('It says I’m a duplicate user', '<p>You’ve already been checked on another micro1 account. Go back to that account and use it. Opening a new one makes it worse, and deleting the old one doesn’t clear it.</p>'),
+        ('Is this email really from micro1?', '<p>Real ones end in micro1.ai, micro1.io or micro1.co. Check the full address, not the name shown. If it looks wrong, don’t click anything, and forward it to %s.</p>' % SUPPORT),
+        ('My payment hasn’t arrived', '<p>Allow a day or two either side of the 5th and the 20th, and one more working day if you’re in the US. If a document is missing from your payroll account, payment is held, so check that first. Then use “Get Help” in your dashboard.</p>'),
+    ]),
+]
+def expect():
+    bars = ''.join('<i style="--i:%d"></i>' % i for i in range(17))
+    return (hero('What to expect', 'The whole journey, from choosing a role to being paid, with the slow parts and the common problems included.')
+    + '<section class="band"><div class="w two"><div class="stay"><h2>Eight steps, start to finish</h2><p class="lead">All the roles listed today are run by micro1, so this is its process. We don’t run it and can’t speed it up.</p></div><ol class="path">%s</ol></div></section>'
+        % ''.join('<li><h3>%s</h3><p class="when">%s</p><p>%s</p></li>' % x for x in JOURNEY)
+    + '<section class="talk on-dark" id="interview"><div class="w two"><div><h2>Inside the AI interview</h2><p class="lead">You talk, out loud, with an AI recruiter called Zara. It asks open questions about the skills in the listing, then follows up on what you say.</p>'
+      '<dl class="defs"><div><dt>What it asks</dt><dd>How you’d handle real situations in your job. Technical roles can add a coding task, and annotation roles a short labelling exercise.</dd></div>'
+      '<div><dt>What it records</dt><dd>Your voice, your camera and your screen. People at micro1 can review the recording.</dd></div>'
+      '<div><dt>What trips people up</dt><dd>Long silences, which can sound like you’ve finished. General answers, when it wants one real example. And using AI tools or other tabs, which micro1 checks for.</dd></div></dl></div>'
+      '<div class="call rv" role="img" aria-label="Illustration of the interview: the AI recruiter asks a question out loud and you answer on camera"><div class="face"><b>Zara</b><span class="wave">%s</span></div><p class="ask">%s</p><div class="you"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="22" r="11"/><path d="M8 56a22 20 0 0 1 44 0z"/></svg><span>You answer in your own words</span><em></em></div><small>Example questions, written by us. Yours will come from the listing.</small></div></div></section>'
+        % (bars, ''.join('<span style="--i:%d">%s</span>' % x for x in enumerate(ASKS)))
+    + '<section class="band"><div class="w two"><div class="stay"><h2>Before you press start</h2><p class="lead">A little setting up avoids many of the problems below.</p></div><ol class="ready">%s</ol></div></section>' % ''.join('<li class="rv"><h3>%s</h3><p>%s</p></li>' % x for x in READY)
+    + '<section class="band soft" id="problems"><div class="w"><h2>Common problems and how to fix them</h2><p class="lead">Some of these come from applicants who’ve written to us, the rest from micro1’s own help pages.</p>%s</div></section>'
+        % ''.join('<div class="two probs"><h3>%s</h3><div>%s</div></div>' % (g, ''.join('<details><summary>%s</summary><div class="fix">%s</div></details>' % q for q in qs)) for g, qs in PROBLEMS)
+    + '<section class="band"><div class="w two"><h2>Still stuck?</h2><div><p>Only micro1 can see or fix your application, so start with %s. If you’re not sure what to ask them, email us and we’ll help you work it out.</p><div class="acts"><a class="btn" href="/roles">See open roles</a>%s</div></div></div></section>' % (SUPPORT, mail('Help with my application', 'Email us', 'btn line')))
+
 PAGES = [  # path, nav label, title, description, body
     ('/', '', 'Rekrootly | AI and data roles for people who know their job', 'Pick your profession and see open project work with AI companies. Apply straight to the company. Free to applicants.', home),
     ('/roles', 'Open roles', 'Open AI and data roles | Rekrootly', 'Search open AI training and data roles by profession: healthcare, law, software, science, languages and more. Apply on the company’s own site.', roles),
+    ('/what-to-expect', 'What to expect', 'What to expect: the AI interview and beyond | Rekrootly', 'Every step from applying to being paid, how the AI interview works, and fixes for the common problems.', expect),
     ('/about', 'About', 'About | Rekrootly', 'Who runs Rekrootly, what we do for applicants and how we are paid.', about),
     ('/questions', 'Questions', 'Questions | Rekrootly', 'Answers about AI and data roles, the application interview and how Rekrootly is paid.', questions),
     ('/privacy', '', 'Privacy notice | Rekrootly', 'How Rekrootly handles your personal data.', privacy),

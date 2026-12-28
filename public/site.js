@@ -39,7 +39,7 @@
   };
   const show = () => {
     for (const b of finder.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.f === pick);
-    glide(); roll(count(pick)); $('.pane h3', finder).textContent = 'open in ' + FIELDS[pick].replace(/^(?!AI)./, c => c.toLowerCase());
+    glide(); roll(count(pick)); $('.what', finder).textContent = `open role${count(pick) === 1 ? '' : 's'} in ` + FIELDS[pick].replace(/^(?!AI)./, c => c.toLowerCase());
     deal($('.rows', finder), roles.filter(r => r.f === pick).slice(0, 5).map(row));
     const all = $('.btn', finder); all.textContent = `See all ${count(pick)} roles`; all.href = '/roles#' + pick;
   };
@@ -74,9 +74,19 @@
     $('#more').addEventListener('click', () => { const n = shown; shown += 30; drawList(); list.children[n]?.querySelector('a').focus(); });
     addEventListener('hashchange', () => setField(location.hash.slice(1)));
   }
+  /* Says when the list was last read from the source, and owns up when it's an old copy. */
+  const fresh = iso => {
+    const at = new Date(iso); if (isNaN(at)) return;
+    const age = (Date.now() - at) / 864e5, week = new Date(at - 7 * 864e5).toISOString().slice(0, 10), added = roles.filter(r => r.d >= week).length;
+    const date = at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }), time = at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const text = age > 2 ? `List last checked on ${date}. Some of these roles may have closed since.`
+      : `List checked ${at.toDateString() === new Date().toDateString() ? 'today' : 'on ' + date} at ${time}. ${added} roles posted in the last 7 days.`;
+    for (const x of document.querySelectorAll('.fresh')) { x.textContent = text; x.classList.toggle('old', age > 2); }
+  };
   const start = data => {
     if (!data || !Array.isArray(data.roles) || !data.roles.length) return;
     roles = data.roles.filter(r => FIELDS[r.f]);
+    fresh(data.updated);
     if (finder) drawFinder();
     if (list) { for (const o of $('#field').options) if (o.value) o.textContent = `${FIELDS[o.value]} (${count(o.value)})`; setField(location.hash.slice(1)); }
   };
@@ -85,6 +95,17 @@
   if (!calm && window.IntersectionObserver) {
     const seen = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('pre'); seen.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
     for (const x of document.querySelectorAll('.rv')) if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('pre'); seen.observe(x); }
+  }
+
+  /* The journey line fills as you read down it. */
+  for (const path of document.querySelectorAll('.path')) {
+    const steps = [...path.children];
+    const fill = () => {
+      const r = path.getBoundingClientRect(); if (!r.height) return;
+      const y = innerHeight * .62 - r.top; path.style.setProperty('--p', Math.min(1, Math.max(0, y / r.height)));
+      for (const li of steps) li.classList.toggle('on', li.offsetTop + 12 < y);
+    };
+    addEventListener('scroll', fill, { passive: true }); addEventListener('resize', fill); fill();
   }
 
   /* The ribbon: a twisting band, crimson on its face and gold on its back, like the logo. */
