@@ -23,7 +23,7 @@
   const count = f => roles.filter(r => r.f === f).length;
 
   const finder = $('.finder'), PEOPLE = { health: 'nurses', law: 'lawyers', software: 'engineers', science: 'scientists', finance: 'accountants', business: 'marketers', trades: 'inspectors', language: 'linguists', design: 'designers', education: 'teachers', defence: 'analysts', general: 'people' };
-  let pick = 'health', num = 0, tick = 0;
+  let pick = 'health', num = finder ? parseInt($('.num', finder).textContent, 10) || 0 : 0, tick = 0;   // roll from the number already on the page, never from 0
   const glide = () => { const b = $('[aria-pressed=true]', finder), g = $('.glide', finder); if (b) { g.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`; g.style.width = b.offsetWidth + 'px'; g.style.height = b.offsetHeight + 'px'; } };
   const roll = to => {
     const out = $('.num', finder), from = num, t0 = performance.now(), id = ++tick; num = to;
